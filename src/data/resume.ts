@@ -33,8 +33,8 @@ export const profile = {
   ],
 };
 
-export const education = [
-  { degree: "B.Tech, Chemical Engineering", place: "IIT Kanpur", year: "2023 – Present", score: "CPI 7.94/10" },
+export const education: { degree: string; place: string; year: string; score: string; note?: string }[] = [
+  { degree: "B.Tech, Chemical Engineering", place: "IIT Kanpur", year: "2023 – Present", score: "CPI 8.1/10", note: "A / A* in 13 courses" },
   { degree: "CBSE Class XII", place: "BSN Academy, Kota", year: "2023", score: "90.60%" },
   { degree: "CBSE Class X", place: "BSN Academy, Kota", year: "2021", score: "94.80%" },
 ];
@@ -43,6 +43,7 @@ export type Job = {
   company: string;
   role: string;
   period: string;
+  location?: string;
   badge?: string;
   points: string[];
   tags: string[];
@@ -53,6 +54,7 @@ export const experience: Job[] = [
     company: "UnifyApps",
     role: "Product Engineer Intern",
     period: "May '26 – Jul '26",
+    location: "Gurugram",
     badge: "PPO Received",
     points: [
       "Built the Agent Optimizer, a conversational AI agent that diagnoses 25+ production AI agents via trace analysis across cost, latency and instruction quality.",
@@ -212,7 +214,27 @@ export const skills = [
 ];
 
 /** Headline competition runs, shown as large "finalist" cards with a stage tracker. */
-export const finals = [
+export const finals: {
+  org: string;
+  event: string;
+  title: string;
+  detail: string;
+  stages: string[];
+  accent: "violet" | "cyan" | "pink";
+  icon?: string;
+  featured?: boolean;
+}[] = [
+  {
+    org: "SEED Global Education",
+    event: "SEED Hackathon 2026",
+    title: "Second Runner-up · 3rd Place",
+    detail:
+      "Team Divine Era took 3rd place overall in the \"No Screens\" track, building a screen-free travel-booking assistant. Co-presented by George Washington University and Boston University, December 2026.",
+    stages: ["Build Round", "Final Pitch", "3rd Place"],
+    accent: "pink",
+    icon: "🥉",
+    featured: true,
+  },
   {
     org: "Accenture",
     event: "Strategy Connect · Season 4",
@@ -220,7 +242,7 @@ export const finals = [
     detail:
       "Cracked the business simulation round and earned a place in the final stage, going head-to-head with the country's sharpest student strategy teams for the top honours.",
     stages: ["Registration", "Simulation Round", "Grand Finale"],
-    accent: "violet" as const,
+    accent: "violet",
   },
   {
     org: "Cisco",
@@ -229,7 +251,7 @@ export const finals = [
     detail:
       "Made the final cut among thousands of teams and was flown in on a sponsored trip to compete at the grand finale.",
     stages: ["Qualifier", "Shortlist", "Grand Finale"],
-    accent: "cyan" as const,
+    accent: "cyan",
   },
 ];
 

@@ -135,13 +135,13 @@ export default function Terminal() {
       }
       case "experience":
       case "work":
-        res = out(experience.map((e) => `  ${e.period.padEnd(18)} ${e.role} @ ${e.company}${e.badge ? `  ★ ${e.badge}` : ""}`));
+        res = out(experience.map((e) => `  ${e.period.padEnd(18)} ${e.role} @ ${e.company}${e.location ? `, ${e.location}` : ""}${e.badge ? `  ★ ${e.badge}` : ""}`));
         break;
       case "skills":
         res = out(skills.map((s) => `  ${s.group.padEnd(18)} ${s.items.join(", ")}`));
         break;
       case "education":
-        res = out(education.map((e) => `  ${e.year.padEnd(16)} ${e.degree}, ${e.place} (${e.score})`));
+        res = out(education.map((e) => `  ${e.year.padEnd(16)} ${e.degree}, ${e.place} (${e.score}${e.note ? `, ${e.note}` : ""})`));
         break;
       case "contact":
         res = out([

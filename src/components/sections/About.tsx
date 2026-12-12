@@ -26,6 +26,11 @@ export default function About() {
                       <p className="text-sm text-muted">
                         {e.place} · {e.year}
                       </p>
+                      {e.note && (
+                        <span className="mt-1.5 inline-block rounded-full border border-lime/40 bg-lime/10 px-2 py-0.5 font-mono text-[11px] text-lime">
+                          ★ {e.note}
+                        </span>
+                      )}
                     </div>
                     <span className="font-mono text-sm text-cyan">{e.score}</span>
                   </div>

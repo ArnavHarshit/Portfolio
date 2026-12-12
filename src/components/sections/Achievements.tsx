@@ -1,9 +1,9 @@
 import { achievements, finals } from "@/data/resume";
 import { Reveal, SectionHeading } from "../ui";
 
-const ring = { violet: "from-violet via-pink to-violet", cyan: "from-cyan via-violet to-cyan" } as const;
-const text = { violet: "text-violet", cyan: "text-cyan" } as const;
-const dot = { violet: "bg-violet", cyan: "bg-cyan" } as const;
+const ring = { violet: "from-violet via-pink to-violet", cyan: "from-cyan via-violet to-cyan", pink: "from-pink via-violet to-pink" } as const;
+const text = { violet: "text-violet", cyan: "text-cyan", pink: "text-pink" } as const;
+const dot = { violet: "bg-violet", cyan: "bg-cyan", pink: "bg-pink" } as const;
 
 export default function Achievements() {
   return (
@@ -14,7 +14,7 @@ export default function Achievements() {
         {/* Finalist spotlight */}
         <div className="mb-5 grid gap-5 lg:grid-cols-2">
           {finals.map((f, i) => (
-            <Reveal key={f.event} delay={i * 0.12}>
+            <Reveal key={f.event} delay={i * 0.12} className={f.featured ? "lg:col-span-2" : ""}>
               <article className="finalist group relative h-full rounded-2xl p-px">
                 <div className="relative flex h-full flex-col overflow-hidden rounded-[15px] bg-surface-solid p-6 sm:p-8">
                   {/* Watermark */}
@@ -22,7 +22,7 @@ export default function Achievements() {
                     aria-hidden
                     className="pointer-events-none absolute -right-4 -top-6 select-none text-[7rem] font-black leading-none tracking-tighter text-fg/[0.04] sm:text-[9rem]"
                   >
-                    {f.org.toUpperCase()}
+                    {f.org.split(" ")[0].toUpperCase()}
                   </span>
                   <div aria-hidden className={`absolute -left-24 -top-24 h-64 w-64 rounded-full bg-gradient-to-br ${ring[f.accent]} opacity-15 blur-3xl`} />
 
@@ -32,7 +32,7 @@ export default function Achievements() {
                       <h3 className="mt-2 text-xl font-semibold sm:text-2xl">{f.event}</h3>
                     </div>
                     <span className="trophy grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-line-strong bg-fg/[0.03] text-3xl">
-                      🏆
+                      {f.icon ?? "🏆"}
                     </span>
                   </div>
 
@@ -40,10 +40,10 @@ export default function Achievements() {
                     <span className="shimmer">★ {f.title}</span>
                   </p>
 
-                  <p className="relative mt-4 flex-1 leading-relaxed text-muted">{f.detail}</p>
+                  <p className={`relative mt-4 flex-1 leading-relaxed text-muted ${f.featured ? "max-w-3xl" : ""}`}>{f.detail}</p>
 
                   {/* Stage tracker */}
-                  <ol className="relative mt-8 grid grid-cols-3" aria-label="Competition stages cleared">
+                  <ol className={`relative mt-8 grid grid-cols-3 ${f.featured ? "max-w-xl" : ""}`} aria-label="Competition stages cleared">
                     {f.stages.map((s, n) => {
                       const last = n === f.stages.length - 1;
                       return (
