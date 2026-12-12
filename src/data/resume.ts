@@ -7,7 +7,7 @@ export const profile = {
     "Product Engineer @ UnifyApps",
     "Distributed Systems Builder",
     "AI / ML Engineer",
-    "Codeforces Expert (1718)",
+    "Codeforces Expert (1733)",
   ],
   tagline:
     "I build systems that stay up and models that hold up: from Raft consensus and SQL engines to agents that debug other AI agents.",
@@ -26,7 +26,7 @@ export const profile = {
     "These days I work where systems meet AI. At UnifyApps I built the Agent Optimizer, a conversational agent that diagnoses 25+ production AI agents, and earned a pre-placement offer. On my own time I write databases and consensus protocols from scratch, because the best way to understand something is to rebuild it.",
   ],
   stats: [
-    { value: 1718, suffix: "", label: "Codeforces peak (Expert)" },
+    { value: 1733, suffix: "", label: "Codeforces peak (Expert)" },
     { value: 105, suffix: "K+", label: "GET req/s on my Raft KV store" },
     { value: 3, suffix: "", label: "Engineering internships" },
     { value: 25, suffix: "+", label: "Production AI agents diagnosed" },
@@ -256,7 +256,7 @@ export const finals: {
 ];
 
 export const achievements = [
-  { title: "Codeforces Expert", detail: "Peak rating 1718 as DangerWizz. Global ranks 188 and 115 among 28,000+ participants.", icon: "⚡", href: "https://codeforces.com/profile/DangerWizz" },
+  { title: "Codeforces Expert", detail: "Peak rating 1733 as DangerWizz. Global ranks 188 and 115 among 28,000+ participants.", icon: "⚡", href: "https://codeforces.com/profile/DangerWizz" },
   { title: "Amazon ML Summer School 2026", detail: "Selected among the top 3,000 of 1.34 lakh+ applicants across India.", icon: "🧠" },
   { title: "NTSE Stage II", detail: "Among 5,000 candidates nationwide, 2021.", icon: "🎓" },
   { title: "Int'l Mathematics Olympiad", detail: "International Rank 36 and Zonal Rank 5 (SOF IMO, 2020).", icon: "∑" },
